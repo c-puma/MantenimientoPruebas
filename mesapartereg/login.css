@@ -1,0 +1,325 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(22, 169, 179, .24), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(15, 75, 105, .35), transparent 35%),
+        linear-gradient(135deg, #061826, #0F4B69, #16A9B3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Luces decorativas */
+.bg-decoration {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: .55;
+    z-index: 0;
+    animation: floating 8s ease-in-out infinite alternate;
+}
+
+.deco-1 {
+    width: 260px;
+    height: 260px;
+    background: rgba(22, 169, 179, .75);
+    top: -80px;
+    left: -90px;
+}
+
+.deco-2 {
+    width: 330px;
+    height: 330px;
+    background: rgba(255, 255, 255, .18);
+    bottom: -120px;
+    right: -120px;
+    animation-delay: 1s;
+}
+
+.deco-3 {
+    width: 180px;
+    height: 180px;
+    background: rgba(0, 255, 209, .25);
+    top: 45%;
+    right: 18%;
+    animation-delay: 2s;
+}
+
+@keyframes floating {
+    from {
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        transform: translateY(28px) scale(1.08);
+    }
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    z-index: 2;
+}
+
+.login-card {
+    width: 100%;
+    background: rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 30px;
+    padding: 34px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .34);
+    color: #fff;
+    animation: cardShow .65s ease;
+}
+
+@keyframes cardShow {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.brand-section {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.brand-icon {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 16px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #ffffff, #d9fbff);
+    color: #0F4B69;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    box-shadow: 0 18px 35px rgba(0, 0, 0, .27);
+    position: relative;
+}
+
+.brand-icon::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, .35);
+}
+
+.brand-section h1 {
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: .3px;
+}
+
+.brand-section p {
+    margin-top: 7px;
+    font-size: 14px;
+    opacity: .9;
+}
+
+.alert-error {
+    background: rgba(255, 72, 72, .18);
+    border: 1px solid rgba(255, 130, 130, .48);
+    color: #fff;
+    padding: 13px 14px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    animation: shake .36s ease;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-3px);
+    }
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    opacity: .96;
+}
+
+.form-group label i {
+    font-size: 13px;
+}
+
+.input-box {
+    height: 55px;
+    background: rgba(255, 255, 255, .18);
+    border: 1px solid rgba(255, 255, 255, .29);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    transition: .25s ease;
+}
+
+.input-box:focus-within {
+    background: rgba(255, 255, 255, .25);
+    border-color: rgba(255, 255, 255, .78);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, .12);
+    transform: translateY(-2px);
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #fff;
+    font-size: 15px;
+}
+
+.input-box input::placeholder {
+    color: rgba(255, 255, 255, .65);
+}
+
+.password-box {
+    padding-right: 8px;
+}
+
+.btn-eye {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .13);
+    color: #fff;
+    cursor: pointer;
+    transition: .22s ease;
+}
+
+.btn-eye:hover {
+    background: rgba(255, 255, 255, .24);
+    transform: scale(1.05);
+}
+
+.btn-login {
+    width: 100%;
+    height: 56px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #ffffff, #d9fbff);
+    color: #0F4B69;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, .27);
+    transition: .25s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 23px 46px rgba(0, 0, 0, .34);
+}
+
+.btn-login:active {
+    transform: scale(.98);
+}
+
+.btn-login.loading {
+    opacity: .88;
+    pointer-events: none;
+}
+
+.btn-login.loading i {
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.login-info {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, .18);
+    text-align: center;
+    font-size: 13px;
+    opacity: .92;
+}
+
+.login-info div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+}
+
+.login-info strong {
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+
+    .login-card {
+        padding: 28px 22px;
+        border-radius: 26px;
+    }
+
+    .brand-section h1 {
+        font-size: 25px;
+    }
+
+    .brand-icon {
+        width: 76px;
+        height: 76px;
+        font-size: 32px;
+    }
+}
